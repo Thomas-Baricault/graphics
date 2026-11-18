@@ -477,7 +477,7 @@ namespace tbaricault::graphics
 
     Program::BindGuard Program::use() const noexcept
     {
-        return (BindGuard(*this));
+        return BindGuard(*this);
     }
 
 }

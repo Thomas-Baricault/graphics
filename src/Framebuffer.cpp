@@ -45,17 +45,17 @@ namespace tbaricault::graphics
 
     Framebuffer::operator bool() const noexcept
     {
-        return (Wrapper::operator bool() && this->_texture);
+        return Wrapper::operator bool() && this->_texture;
     }
 
     Texture& Framebuffer::getTexture() noexcept
     {
-        return (this->_texture);
+        return this->_texture;
     }
 
     const tbaricault::math::Vector2<int>& Framebuffer::getSize() const noexcept
     {
-        return (this->_texture.getSize());
+        return this->_texture.getSize();
     }
 
     void Framebuffer::setSize(const tbaricault::math::Vector2<int>& value) noexcept
@@ -92,7 +92,7 @@ namespace tbaricault::graphics
 
     Framebuffer::BindGuard Framebuffer::use(Mode mode) const noexcept
     {
-        return (BindGuard(*this, mode));
+        return BindGuard(*this, mode);
     }
 
 }

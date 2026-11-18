@@ -13,17 +13,17 @@ namespace tbaricault::graphics
 
     const tbaricault::math::Matrix<4, 4, float>& View::getMatrix() const noexcept
     {
-        return (this->_matrix);
+        return this->_matrix;
     }
 
     const tbaricault::math::Vector3<float>& View::getPosition() const noexcept
     {
-        return (this->_position);
+        return this->_position;
     }
 
     const tbaricault::math::Quaternion& View::getRotation() const noexcept
     {
-        return (this->_rotation);
+        return this->_rotation;
     }
 
     void View::setPosition(const tbaricault::math::Vector3<float>& value) noexcept

@@ -21,42 +21,42 @@ namespace tbaricault::graphics
 
     bool Projection::isInvertedX() const noexcept
     {
-        return (this->_invertX);
+        return this->_invertX;
     }
 
     bool Projection::isInvertedY() const noexcept
     {
-        return (this->_invertY);
+        return this->_invertY;
     }
 
     const tbaricault::math::Matrix<4, 4, float>& Projection::getMatrix() const noexcept
     {
-        return (this->_matrix);
+        return this->_matrix;
     }
 
     Projection::Type Projection::getType() const noexcept
     {
-        return (this->_type);
+        return this->_type;
     }
 
     const tbaricault::math::Rect<float>& Projection::getRect() const noexcept
     {
-        return (this->_rect);
+        return this->_rect;
     }
 
     const tbaricault::math::Vector2<float>& Projection::getDistances() const noexcept
     {
-        return (this->_distances);
+        return this->_distances;
     }
 
     float Projection::getFOV() const noexcept
     {
-        return (this->_fov);
+        return this->_fov;
     }
 
     float Projection::getAspectRatio() const noexcept
     {
-        return (this->_aspectRatio);
+        return this->_aspectRatio;
     }
 
     void Projection::setType(Type value) noexcept

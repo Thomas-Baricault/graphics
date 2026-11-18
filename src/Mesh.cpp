@@ -31,7 +31,7 @@ namespace tbaricault::graphics
     Mesh& Mesh::operator=(Mesh&& other) noexcept
     {
         if (&other == this)
-            return (*this);
+            return *this;
         this->destroy();
         this->_vao = other._vao;
         this->_vbo = other._vbo;
@@ -39,12 +39,12 @@ namespace tbaricault::graphics
         other._vao = 0;
         other._vbo = 0;
         other._nVertices = 0;
-        return (*this);
+        return *this;
     }
 
     Mesh::operator bool() const noexcept
     {
-        return (this->_vao && this->_vbo);
+        return this->_vao && this->_vbo;
     }
 
     void Mesh::destroy() noexcept

@@ -46,25 +46,25 @@ namespace tbaricault::graphics
 
     Font::operator bool() const noexcept
     {
-        return (this->_face != nullptr);
+        return this->_face != nullptr;
     }
 
     int Font::getLineHeight(int size)
     {
         if (size <= 0)
-            return (0);
+            return 0;
         this->_setSize(size);
-        return (this->_caches.at(size).lineHeight);
+        return this->_caches.at(size).lineHeight;
     }
 
     const Font::Glyph* Font::getGlyph(FT_ULong code, int size)
     {
         if (size <= 0)
-            return (nullptr);
+            return nullptr;
         this->_setSize(size);
         Cache& cache = this->_caches.at(size);
         if (cache.lineHeight == 0)
-            return (nullptr);
+            return nullptr;
         auto it = cache.glyphs.find(code);
         if (it == cache.glyphs.end())
         {
@@ -72,7 +72,7 @@ namespace tbaricault::graphics
             if (FT_Load_Char(this->_face, code, FT_LOAD_RENDER))
             {
                 cache.glyphs.erase(code);
-                return (nullptr);
+                return nullptr;
             }
             else
             {
@@ -97,10 +97,10 @@ namespace tbaricault::graphics
                     ),
                     data, false
                 ));
-                return (glyph);
+                return glyph;
             }
         }
-        return (&it->second);
+        return &it->second;
     }
 
     void Font::clear() noexcept

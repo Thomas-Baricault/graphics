@@ -21,21 +21,21 @@ namespace tbaricault::graphics
     Wrapper& Wrapper::operator=(Wrapper&& other) noexcept
     {
         if (&other == this)
-            return (*this);
+            return *this;
         this->destroy();
         this->_handle = other._handle;
         other._handle = 0;
-        return (*this);
+        return *this;
     }
 
     Wrapper::operator bool() const noexcept
     {
-        return (this->_handle != 0);
+        return this->_handle != 0;
     }
 
     GLuint Wrapper::getHandle() const noexcept
     {
-        return (this->_handle);
+        return this->_handle;
     }
 
 }

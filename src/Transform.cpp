@@ -15,22 +15,22 @@ namespace tbaricault::graphics
 
     const tbaricault::math::Matrix<4, 4, float>& Transform::getMatrix() const noexcept
     {
-        return (this->_matrix);
+        return this->_matrix;
     }
 
     const tbaricault::math::Vector3<float>& Transform::getPosition() const noexcept
     {
-        return (this->_position);
+        return this->_position;
     }
 
     const tbaricault::math::Vector3<float>& Transform::getScale() const noexcept
     {
-        return (this->_scale);
+        return this->_scale;
     }
 
     const tbaricault::math::Quaternion& Transform::getRotation() const noexcept
     {
-        return (this->_rotation);
+        return this->_rotation;
     }
 
     void Transform::setPosition(const tbaricault::math::Vector3<float>& value) noexcept

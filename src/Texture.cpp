@@ -36,8 +36,17 @@ namespace tbaricault::graphics
     int Texture::mipmapLevels(const tbaricault::math::Vector2<int>& size)
     {
         if (size.isZero())
-            return (1);
-        return (1 + static_cast<int>(std::floor(std::log2(std::max(size.x, size.y)))));
+            return 1;
+        return 1 + static_cast<int>(
+            std::floor(
+                std::log2(
+                    std::max(
+                        size.x,
+                        size.y
+                    )
+                )
+            )
+        );
     }
 
     void Texture::unbind(unsigned int unit) noexcept
@@ -72,7 +81,7 @@ namespace tbaricault::graphics
     Texture::operator tbaricault::images::Image() const
     {
         if (!this->_handle)
-            return (tbaricault::images::Image());
+            return tbaricault::images::Image();
         tbaricault::colors::RGBA* data = new tbaricault::colors::RGBA[this->_size.x * this->_size.y];
         glGetTextureImage(
             this->_handle,
@@ -81,82 +90,82 @@ namespace tbaricault::graphics
             this->_size.x * this->_size.y * 4,
             data
         );
-        return (tbaricault::images::Image(this->_size, data, false));
+        return tbaricault::images::Image(this->_size, data, false);
     }
 
     Texture::Filter Texture::getMinFilter() const noexcept
     {
         GLint result;
         glGetTextureParameteriv(this->_handle, GL_TEXTURE_MIN_FILTER, &result);
-        return (static_cast<Filter>(result));
+        return static_cast<Filter>(result);
     }
 
     Texture::Filter Texture::getMagFilter() const noexcept
     {
         GLint result;
         glGetTextureParameteriv(this->_handle, GL_TEXTURE_MAG_FILTER, &result);
-        return (static_cast<Filter>(result));
+        return static_cast<Filter>(result);
     }
 
     Texture::Wrap Texture::getWrapS() const noexcept
     {
         GLint result;
         glGetTextureParameteriv(this->_handle, GL_TEXTURE_WRAP_S, &result);
-        return (static_cast<Wrap>(result));
+        return static_cast<Wrap>(result);
     }
 
     Texture::Wrap Texture::getWrapT() const noexcept
     {
         GLint result;
         glGetTextureParameteriv(this->_handle, GL_TEXTURE_WRAP_T, &result);
-        return (static_cast<Wrap>(result));
+        return static_cast<Wrap>(result);
     }
 
     tbaricault::colors::Color Texture::getBorderColor() const noexcept
     {
         GLfloat result[4];
         glGetTextureParameterfv(this->_handle, GL_TEXTURE_BORDER_COLOR, result);
-        return (tbaricault::colors::Color(
+        return tbaricault::colors::Color(
             result[0] * 255,
             result[1] * 255,
             result[2] * 255,
             result[3] * 255
-        ));
+        );
     }
 
     int Texture::getMipmapBaseLevel() const noexcept
     {
         GLint result;
         glGetTextureParameteriv(this->_handle, GL_TEXTURE_BASE_LEVEL, &result);
-        return (result);
+        return result;
     }
 
     int Texture::getMipmapMaxLevel() const noexcept
     {
         GLint result;
         glGetTextureParameteriv(this->_handle, GL_TEXTURE_MAX_LEVEL, &result);
-        return (result);
+        return result;
     }
 
     float Texture::getMinLOD() const noexcept
     {
         GLfloat result;
         glGetTextureParameterfv(this->_handle, GL_TEXTURE_MIN_LOD, &result);
-        return (result);
+        return result;
     }
 
     float Texture::getMaxLOD() const noexcept
     {
         GLfloat result;
         glGetTextureParameterfv(this->_handle, GL_TEXTURE_MAX_LOD, &result);
-        return (result);
+        return result;
     }
 
     float Texture::getLODBias() const noexcept
     {
         GLfloat result;
         glGetTextureParameterfv(this->_handle, GL_TEXTURE_LOD_BIAS, &result);
-        return (result);
+        return result;
     }
 
     Texture::Compare Texture::getCompare() const noexcept
@@ -164,19 +173,19 @@ namespace tbaricault::graphics
         GLint result;
         glGetTextureParameteriv(this->_handle, GL_TEXTURE_COMPARE_MODE, &result);
         if (result == GL_NONE)
-            return (Compare::None);
+            return Compare::None;
         glGetTextureParameteriv(this->_handle, GL_TEXTURE_COMPARE_FUNC, &result);
-        return (static_cast<Compare>(result));
+        return static_cast<Compare>(result);
     }
 
     const tbaricault::math::Vector2<int>& Texture::getSize() const noexcept
     {
-        return (this->_size);
+        return this->_size;
     }
 
     int Texture::getMipmapLevels() const noexcept
     {
-        return (this->_mipmaps);
+        return this->_mipmaps;
     }
 
     void Texture::setMinFilter(Filter value) noexcept
@@ -321,7 +330,7 @@ namespace tbaricault::graphics
 
     Texture::BindGuard Texture::use(unsigned int unit) const noexcept
     {
-        return (BindGuard(unit, *this));
+        return BindGuard(unit, *this);
     }
 
 }
