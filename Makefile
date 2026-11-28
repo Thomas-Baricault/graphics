@@ -1,50 +1,13 @@
-NAME		?=	graphics
-VERSION		?=	1.0.0
-ENV			?=	
-
-
-PACKAGES	=	Freetype			\
-				tbaricault_colors	\
-				tbaricault_images	\
-				tbaricault_math		\
-				tbaricault_str
-
-TARGETS		=	Freetype::Freetype	\
-				glew32				\
-				tbaricault::colors	\
-				tbaricault::images	\
-				tbaricault::math	\
-				tbaricault::str
-
-SRC			=	2d/Vertex			\
-				3d/Vertex			\
-				Font				\
-				Framebuffer			\
-				Mesh				\
-				Program				\
-				Projection			\
-				Runtime				\
-				Shader				\
-				Texture				\
-				Transform			\
-				View				\
-				Wrapper
+ENV	?=	
 
 
 all: build
 
 configure:
-	@cmake							\
-		-B build 					\
-		-DNAME="$(NAME)"			\
-		-DVERSION="$(VERSION)"		\
-		-DENV="$(ENV)"				\
-		-DPACKAGES="$(PACKAGES)"	\
-		-DTARGETS="$(TARGETS)"		\
-		-DSRC="$(SRC)"
+	@cmake -S . -B build -DENV="$(ENV)"
 
 build: configure
-	@cmake --build build
+	@cmake --build build --parallel
 
 clean:
 	@rm -dfr build
